@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>2025级13班与14班｜阅读情况反馈</title>
+  <style>
+    :root {
+      --ink: #142822;
+      --pine: #0f4d42;
+      --pine-2: #1f6a5d;
+      --cream: #f4f0e6;
+      --paper: #fbf8f0;
+      --line: #d7d5ca;
+      --muted: #6f7871;
+      --rust: #b65f3c;
+      --gold: #c9a44f;
+      --white: #fffdf8;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.65;
+    }
+    button { font: inherit; }
+    .serif {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+    }
+    .progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 99;
+      width: 0;
+      height: 3px;
+      background: var(--gold);
+    }
+    .hero {
+      min-height: 88svh;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 84% 24%, rgba(201,164,79,.18) 0 11%, transparent 12%),
+        linear-gradient(112deg, rgba(255,255,255,.045) 1px, transparent 1px),
+        var(--pine);
+      background-size: auto, 44px 44px, auto;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 44vw;
+      aspect-ratio: 1;
+      right: -12vw;
+      bottom: -31vw;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 40px rgba(255,255,255,.025), 0 0 0 80px rgba(255,255,255,.018);
+    }
+    .hero-inner {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 52px 0 72px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-weight: 700;
+      font-size: 12px;
+      opacity: .8;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--gold);
+    }
+    h1 {
+      margin: 28px 0 20px;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: .98;
+      letter-spacing: -.04em;
+      font-weight: 600;
+      max-width: 900px;
+    }
+    .hero-lead {
+      margin: 0;
+      max-width: 660px;
+      font-size: clamp(17px, 2.1vw, 23px);
+      color: rgba(255,255,255,.78);
+    }
+    .hero-meta {
+      margin-top: 60px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.22);
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: rgba(255,255,255,.68);
+      font-size: 13px;
+    }
+
+    main { overflow: clip; }
+    .section {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 104px 0;
+    }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-label {
+      margin: 0 0 18px;
+      color: var(--pine);
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-size: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(40px, 8vw, 110px);
+      align-items: end;
+    }
+    .intro-copy {
+      font-size: clamp(18px, 2vw, 23px);
+      color: #34443e;
+      margin: 30px 0 0;
+      max-width: 720px;
+    }
+    .note {
+      border-left: 3px solid var(--rust);
+      padding: 4px 0 4px 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .note strong { color: var(--ink); }
+
+    .spread {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: clamp(28px, 6vw, 78px);
+    }
+    .divider { background: var(--line); }
+    .class-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .class-title h3 {
+      margin: 0;
+      font-size: clamp(27px, 3vw, 42px);
+      font-weight: 650;
+    }
+    .class-title span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .big-number {
+      margin: 0;
+      color: var(--rust);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(68px, 8vw, 112px);
+      line-height: .9;
+      letter-spacing: -.055em;
+    }
+    .big-caption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .facts {
+      margin: 46px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .facts li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .facts span { color: var(--muted); }
+    .facts strong { font-variant-numeric: tabular-nums; }
+
+    .comparison {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .comparison .section { border: 0; }
+    .chart-grid {
+      margin-top: 58px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      column-gap: 28px;
+      row-gap: 26px;
+      align-items: center;
+    }
+    .metric-name strong { display: block; font-size: 18px; }
+    .metric-name span { color: var(--muted); font-size: 13px; }
+    .bar-pair { display: grid; gap: 9px; }
+    .bar-line {
+      display: grid;
+      grid-template-columns: 56px 1fr 54px;
+      gap: 11px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .bar-label { color: var(--muted); font-weight: 700; }
+    .bar-track {
+      height: 15px;
+      background: #e5e3d9;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      width: var(--w);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+    .seen .bar { transform: scaleX(1); }
+    .bar.c13 { background: var(--rust); }
+    .bar.c14 { background: var(--pine); }
+    .bar-value { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .legend {
+      margin-top: 28px;
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .legend i {
+      display: inline-block;
+      width: 18px;
+      height: 7px;
+      margin-right: 8px;
+    }
+
+    .distribution {
+      margin-top: 88px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .distribution h3 { margin: 0; font-size: 25px; }
+    .distribution p { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+    .stacks { display: grid; gap: 24px; }
+    .stack-row { display: grid; gap: 9px; }
+    .stack-head { display: flex; justify-content: space-between; font-size: 13px; }
+    .stack {
+      display: flex;
+      height: 35px;
+      overflow: hidden;
+      background: #e5e3d9;
+    }
+    .stack span {
+      width: var(--w);
+      min-width: 2px;
+      position: relative;
+      transition: filter .2s ease;
+    }
+    .stack:hover span { filter: saturate(1.15); }
+    .s1 { background: #0f4d42; }
+    .s2 { background: #3f756b; }
+    .s3 { background: #8a9c8e; }
+    .s4 { background: #d2b36d; }
+    .s5 { background: #c9c8bf; }
+    .band-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .band-legend i {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .people-grid {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(42px, 8vw, 100px);
+    }
+    .people-column h3 {
+      margin: 0 0 24px;
+      font-size: 27px;
+    }
+    .reader-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: reader;
+    }
+    .reader-list li {
+      counter-increment: reader;
+      display: grid;
+      grid-template-columns: 36px minmax(100px, 1fr) auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .reader-list li::before {
+      content: counter(reader, decimal-leading-zero);
+      color: var(--rust);
+      font-family: Georgia, serif;
+      font-size: 16px;
+    }
+    .reader-list small { display: block; color: var(--muted); margin-top: 2px; }
+    .xp {
+      color: var(--rust);
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .recent-callout {
+      margin-top: 70px;
+      padding: 38px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 42px;
+    }
+    .recent-callout h3 { margin: 0; font-size: 25px; }
+    .recent-names {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 34px;
+    }
+    .recent-names p { margin: 0; }
+    .recent-names strong { color: var(--pine); }
+    .recent-names span { color: var(--muted); }
+
+    .details-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+    .tab.active { border-color: var(--pine); background: var(--pine); color: white; }
+    .table-wrap {
+      overflow: auto;
+      max-height: 680px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      text-align: left;
+      padding: 13px 12px;
+      background: var(--cream);
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      letter-spacing: .05em;
+    }
+    td { padding: 14px 12px; border-bottom: 1px solid var(--line); }
+    tbody tr { transition: background .15s ease; }
+    tbody tr:hover { background: rgba(255,255,255,.55); }
+    td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
+    .rank { color: var(--pine); font-weight: 800; }
+    .zero { color: #9a9d98; }
+    footer {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 30px 0 42px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.seen { opacity: 1; transform: none; }
+
+    @media (max-width: 800px) {
+      .hero { min-height: 78svh; }
+      .hero-inner, .section, footer { width: min(100% - 32px, var(--max)); }
+      .hero-inner { padding-bottom: 46px; }
+      .hero-meta { margin-top: 42px; flex-direction: column; gap: 6px; }
+      .section { padding: 72px 0; }
+      .intro, .people-grid { grid-template-columns: 1fr; }
+      .spread { grid-template-columns: 1fr; gap: 58px; }
+      .divider { height: 1px; }
+      .chart-grid, .distribution { grid-template-columns: 1fr; gap: 24px; }
+      .chart-grid { row-gap: 32px; }
+      .recent-callout { grid-template-columns: 1fr; gap: 24px; }
+      .recent-names { grid-template-columns: 1fr; }
+      .details-head { align-items: flex-start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      h1 { font-size: 48px; }
+      .hero-lead { font-size: 17px; }
+      .bar-line { grid-template-columns: 42px 1fr 48px; gap: 8px; }
+      .reader-list li { grid-template-columns: 28px 1fr auto; gap: 10px; }
+      .xp { font-size: 20px; }
+      .tabs { width: 100%; }
+      .tab { flex: 1; }
+    }
+    @media print {
+      .progress, .tabs { display: none !important; }
+      .hero { min-height: auto; padding: 20mm 0; background: var(--pine) !important; print-color-adjust: exact; }
+      .section { padding: 18mm 0; }
+      .table-wrap { max-height: none; overflow: visible; }
+      th { position: static; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .bar { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Reading Snapshot · Total Period</div>
+      <h1 class="serif">两班阅读<br>学习图景</h1>
+      <p class="hero-lead">2025级13班与14班阅读排行榜统计反馈：既看累计成果，也看近7天的真实投入。</p>
+      <div class="hero-meta">
+        <span>截至2026年8月15日 15:31</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section reveal">
+      <div class="intro">
+        <div>
+          <p class="section-label">01 · 整体判断</p>
+          <h2 class="serif">差距主要不在“个别高分”，<br>而在阅读覆盖与持续投入。</h2>
+          <p class="intro-copy">14班绝大多数学生已经产生有效XP，且近7天仍有六成学生在阅读；13班已有领读者形成亮点，但整体仍处于“少数带动、多数尚未形成节奏”的阶段。</p>
+        </div>
+        <aside class="note">
+          <strong>阅读平均值容易被高分学生拉高。</strong><br>
+          因此本页同时使用中位数、参与率、近7天活跃率和单元完成率，尽量呈现“典型学生”的实际状态。
+        </aside>
+      </div>
+
+      <div class="spread">
+        <article>
+          <div class="class-title">
+            <h3 class="serif">2025级13班</h3>
+            <span>纳入48人</span>
+          </div>
+          <p class="big-number">31</p>
+          <div class="big-caption">人已有有效XP，占64.6%</div>
+          <ul class="facts">
+            <li><span>累计有效XP</span><strong>7,407</strong></li>
+            <li><span>典型水平（中位数）</span><strong>10 XP</strong></li>
+            <li><span>近7天有阅读</span><strong>7人 · 162分钟</strong></li>
+            <li><span>完成单元</span><strong>134 / 158 · 84.8%</strong></li>
+            <li><span>尚无有效XP</span><strong>17人</strong></li>
+          </ul>
+        </article>
+        <div class="divider" aria-hidden="true"></div>
+        <article>
+          <div class="class-title">
+            <h3 class="serif">2025级14班</h3>
+            <span>纳入50人</span>
+          </div>
+          <p class="big-number">49</p>
+          <div class="big-caption">人已有有效XP，占98.0%</div>
+          <ul class="facts">
+            <li><span>累计有效XP</span><strong>49,997</strong></li>
+            <li><span>典型水平（中位数）</span><strong>512.5 XP</strong></li>
+            <li><span>近7天有阅读</span><strong>30人 · 1,027分钟</strong></li>
+            <li><span>完成单元</span><strong>969 / 1,018 · 95.2%</strong></li>
+            <li><span>尚无有效XP</span><strong>1人</strong></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="comparison">
+      <div class="section reveal chart-section">
+        <p class="section-label">02 · 关键指标</p>
+        <h2 class="serif">参与、活跃、完成：<br>三个维度一起看。</h2>
+
+        <div class="chart-grid" aria-label="两班关键指标条形图">
+          <div class="metric-name"><strong>有效XP覆盖率</strong><span>已有累计阅读成果的人数占比</span></div>
+          <div class="bar-pair">
+            <div class="bar-line"><span class="bar-label">13班</span><div class="bar-track"><div class="bar c13" style="--w:64.6%"></div></div><span class="bar-value">64.6%</span></div>
+            <div class="bar-line"><span class="bar-label">14班</span><div class="bar-track"><div class="bar c14" style="--w:98%"></div></div><span class="bar-value">98.0%</span></div>
+          </div>
+
+          <div class="metric-name"><strong>近7天活跃率</strong><span>近7天阅读时长大于0</span></div>
+          <div class="bar-pair">
+            <div class="bar-line"><span class="bar-label">13班</span><div class="bar-track"><div class="bar c13" style="--w:14.6%"></div></div><span class="bar-value">14.6%</span></div>
+            <div class="bar-line"><span class="bar-label">14班</span><div class="bar-track"><div class="bar c14" style="--w:60%"></div></div><span class="bar-value">60.0%</span></div>
+          </div>
+
+          <div class="metric-name"><strong>单元完成率</strong><span>已完成单元 / 已开启单元</span></div>
+          <div class="bar-pair">
+            <div class="bar-line"><span class="bar-label">13班</span><div class="bar-track"><div class="bar c13" style="--w:84.8%"></div></div><span class="bar-value">84.8%</span></div>
+            <div class="bar-line"><span class="bar-label">14班</span><div class="bar-track"><div class="bar c14" style="--w:95.2%"></div></div><span class="bar-value">95.2%</span></div>
+          </div>
+        </div>
+        <div class="legend"><span><i style="background:var(--rust)"></i>2025级13班</span><span><i style="background:var(--pine)"></i>2025级14班</span></div>
+
+        <div class="distribution">
+          <div>
+            <h3 class="serif">XP分布</h3>
+            <p>把累计XP分层，比单看班级平均数更能说明整体覆盖。</p>
+          </div>
+          <div class="stacks">
+            <div class="stack-row">
+              <div class="stack-head"><strong>2025级13班</strong><span>48人</span></div>
+              <div class="stack" aria-label="13班XP分布">
+                <span class="s1" style="--w:4.17%" title="≥1000 XP：2人"></span>
+                <span class="s2" style="--w:4.17%" title="500–999 XP：2人"></span>
+                <span class="s3" style="--w:25%" title="100–499 XP：12人"></span>
+                <span class="s4" style="--w:31.25%" title="1–99 XP：15人"></span>
+                <span class="s5" style="--w:35.41%" title="0 XP：17人"></span>
+              </div>
+              <div class="stack-head"><span>≥1000：2 · 500–999：2 · 100–499：12</span><span>1–99：15 · 0：17</span></div>
+            </div>
+            <div class="stack-row">
+              <div class="stack-head"><strong>2025级14班</strong><span>50人</span></div>
+              <div class="stack" aria-label="14班XP分布">
+                <span class="s1" style="--w:32%" title="≥1000 XP：16人"></span>
+                <span class="s2" style="--w:20%" title="500–999 XP：10人"></span>
+                <span class="s3" style="--w:32%" title="100–499 XP：16人"></span>
+                <span class="s4" style="--w:14%" title="1–99 XP：7人"></span>
+                <span class="s5" style="--w:2%" title="0 XP：1人"></span>
+              </div>
+              <div class="stack-head"><span>≥1000：16 · 500–999：10 · 100–499：16</span><span>1–99：7 · 0：1</span></div>
+            </div>
+            <div class="band-legend">
+              <span><i class="s1"></i>≥1000 XP</span><span><i class="s2"></i>500–999</span><span><i class="s3"></i>100–499</span><span><i class="s4"></i>1–99</span><span><i class="s5"></i>0 XP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <p class="section-label">03 · 值得肯定</p>
+      <h2 class="serif">总榜看积累，近7天看当下。</h2>
+      <div class="people-grid">
+        <div class="people-column">
+          <h3 class="serif">13班 · 总榜前五</h3>
+          <ol class="reader-list">
+            <li><div><strong>黄暄茹</strong><small>完成17/17单元</small></div><span class="xp">1,391</span></li>
+            <li><div><strong>叶婉莹</strong><small>完成24/24单元</small></div><span class="xp">1,029</span></li>
+            <li><div><strong>李姿莹</strong><small>近7天94分钟 · 连续12天</small></div><span class="xp">885</span></li>
+            <li><div><strong>林芷莹</strong><small>近7天8分钟 · 完成10/10</small></div><span class="xp">645</span></li>
+            <li><div><strong>陈铭欢</strong><small>完成7/7单元</small></div><span class="xp">390</span></li>
+          </ol>
+        </div>
+        <div class="people-column">
+          <h3 class="serif">14班 · 总榜前五</h3>
+          <ol class="reader-list">
+            <li><div><strong>赵忆彤</strong><small>近7天132分钟 · 完成331/331</small></div><span class="xp">10,082</span></li>
+            <li><div><strong>黄奕灵</strong><small>完成46/46单元</small></div><span class="xp">3,470</span></li>
+            <li><div><strong>余安琪</strong><small>完成41/41单元</small></div><span class="xp">3,240</span></li>
+            <li><div><strong>余铭轩</strong><small>完成47/47单元</small></div><span class="xp">2,720</span></li>
+            <li><div><strong>蔡佳辰</strong><small>近7天18分钟 · 完成32/34</small></div><span class="xp">2,625</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="recent-callout">
+        <h3 class="serif">近期投入亮点</h3>
+        <div class="recent-names">
+          <p><strong>13班：</strong><span>李姿莹94分钟；林周婷22分钟；梁佳怡19分钟；潘俊宇13分钟。</span></p>
+          <p><strong>14班：</strong><span>赵忆彤132分钟；林奕将123分钟；宋长安102分钟；曹瑞熙90分钟。</span></p>
+          <p><strong>持续阅读：</strong><span>13班李姿莹连续12天；14班宋长安、林奕将连续4天。</span></p>
+          <p><strong>提醒：</strong><span>总榜靠前但近7天为0的同学，也需要重新恢复日常节奏。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="full-data">
+      <div class="details-head">
+        <div>
+          <p class="section-label">04 · 完整榜单</p>
+          <h2 class="serif">完整榜单</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="切换班级榜单">
+          <button class="tab active" type="button" data-class="13" role="tab" aria-selected="true">2025级13班</button>
+          <button class="tab" type="button" data-class="14" role="tab" aria-selected="false">2025级14班</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>名次</th><th>学生</th><th>总XP</th><th>近7天</th><th>连续</th><th>完成单元</th></tr></thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>2025级13班 & 14班阅读情况反馈</span>
+    <span>仅供班级家长群交流 · XP不等同于阅读质量，需结合持续时长与完成情况判断</span>
+  </footer>
+
+  <script>
+    var class13 = [
+      ["黄暄茹",1391,0,0,"17/17"],["叶婉莹",1029,2,0,"24/24"],["李姿莹",885,94,12,"22/22"],["林芷莹",645,8,0,"10/10"],["陈铭欢",390,0,0,"7/7"],["蔡柏炜",327,0,0,"9/10"],["林周婷",325,22,3,"8/8"],["姜琪",302,0,0,"5/6"],["梁佳怡",294,19,0,"4/4"],["吴雨芯",283,0,0,"4/5"],["陈宇航",269,0,0,"4/6"],["葛健豪",236,0,0,"3/3"],["张雅涵",197,0,0,"3/4"],["张锐晰",177,4,0,"3/4"],["沈朔言",171,0,0,"2/4"],["潘俊宇",167,13,0,"3/4"],["苏铭洲",85,0,0,"3/4"],["孔祥奕",74,0,0,"1/2"],["许韶航",40,0,0,"1/1"],["叶梓涵",35,0,0,"1/1"],["蔡瑞倩",15,0,0,"0/2"],["蔡昕芮",10,0,0,"0/1"],["林瑾榆",10,0,0,"0/1"],["潘孜鑫",10,0,0,"0/1"],["张永建",10,0,0,"0/1"],["戴其玮",5,0,0,"0/1"],["冯照若",5,0,0,"0/1"],["季帅",5,0,0,"0/1"],["林洛曼",5,0,0,"0/1"],["王国成",5,0,0,"0/1"],["肖梓瑶",5,0,0,"0/1"],
+      ["曾一宣",0,0,0,"0/0"],["陈文铄",0,0,0,"0/0"],["陈子阳",0,0,0,"0/0"],["董金乐",0,0,0,"0/0"],["国嘉韵",0,0,0,"0/0"],["黄柔瑄",0,0,0,"0/0"],["李卓伦",0,0,0,"0/0"],["林依涵",0,0,0,"0/0"],["林梓豪",0,0,0,"0/0"],["卢亦菲",0,0,0,"0/0"],["夏邵康",0,0,0,"0/0"],["谢锦瑶",0,0,0,"0/0"],["徐安迪",0,0,0,"0/0"],["许凯",0,0,0,"0/0"],["杨艺彬",0,0,0,"0/0"],["张理想",0,0,0,"0/0"],["朱昕妤",0,0,0,"0/0"]
+    ];
+    var class14 = [
+      ["赵忆彤",10082,132,0,"331/331"],["黄奕灵",3470,19,0,"46/46"],["余安琪",3240,18,0,"41/41"],["余铭轩",2720,6,0,"47/47"],["蔡佳辰",2625,18,0,"32/34"],["陈瑾昕",2476,23,2,"34/34"],["邹苔森",1970,1,0,"25/25"],["薛舒婷",1828,68,1,"27/27"],["王炜绮",1624,18,0,"23/26"],["虞瑾萱",1526,28,0,"36/36"],["陈俊博",1498,7,0,"22/23"],["周芮伊",1163,0,0,"17/17"],["林炜峰",1137,21,0,"19/20"],["刘梓铭",1076,25,0,"15/16"],["陈科言",1067,22,2,"22/23"],["李依静",1058,52,3,"20/23"],["宋长安",895,102,4,"11/12"],["张佳琪",736,0,0,"13/13"],["余冠颉",724,0,0,"9/9"],["章达杭",718,0,0,"19/20"],["林奕将",654,123,4,"14/15"],["李昆伦",630,16,0,"8/8"],["张宇瀚",547,46,0,"9/11"],["戴栩跃",535,15,1,"7/7"],["曹瑞熙",515,90,1,"16/16"],["赵百诚",510,8,0,"17/20"],["李思齐",440,0,0,"6/6"],["赵辰轩",419,7,0,"12/12"],["蔡卓睿",406,9,0,"6/7"],["蔡天业",402,62,0,"5/6"],["阮治桦",380,57,0,"10/11"],["陈辰霖",369,0,0,"8/9"],["鲁闻熙",364,7,0,"4/5"],["郑乐超",347,10,0,"5/7"],["董瑞麒",345,0,0,"8/9"],["蔡茗杭",260,0,0,"5/5"],["测试",246,0,0,"4/15"],["余经寒",234,7,0,"6/6"],["虞子煊",160,0,0,"4/4"],["张中伟",158,0,0,"2/3"],["林子杰",106,0,0,"2/2"],["陈玮森",105,0,0,"1/3"],["吴依荷",95,0,0,"1/1"],["杨锦灿",50,0,0,"1/2"],["戴紫桂",40,0,0,"1/2"],["林可忻",15,10,0,"0/1"],["喻罗",15,0,0,"0/2"],["朱子轩",12,0,0,"0/1"],["吴方晟",5,0,0,"0/1"],["郑力铭",0,0,0,"0/0"]
+    ];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[char];
+      });
+    }
+    function renderRanking(classNo) {
+      var rows = classNo === "14" ? class14 : class13;
+      var body = document.getElementById("rankingBody");
+      body.innerHTML = rows.map(function (row, index) {
+        var rank = row[1] === 0 ? "—" : rows.findIndex(function (candidate) { return candidate[1] === row[1]; }) + 1;
+        var zeroClass = row[1] === 0 ? " zero" : "";
+        return "<tr class='" + zeroClass.trim() + "'>" +
+          "<td class='rank'>" + rank + "</td>" +
+          "<td><strong>" + escapeHtml(row[0]) + "</strong></td>" +
+          "<td>" + row[1].toLocaleString("zh-CN") + "</td>" +
+          "<td>" + row[2] + " 分钟</td>" +
+          "<td>" + row[3] + " 天</td>" +
+          "<td>" + row[4] + "</td>" +
+          "</tr>";
+      }).join("");
+    }
+    renderRanking("13");
+
+    document.querySelectorAll(".tab").forEach(function (button) {
+      button.addEventListener("click", function () {
+        document.querySelectorAll(".tab").forEach(function (item) {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        button.classList.add("active");
+        button.setAttribute("aria-selected", "true");
+        renderRanking(button.dataset.class);
+      });
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.classList.add("seen");
+      });
+    }, { threshold: .14 });
+    document.querySelectorAll(".reveal").forEach(function (item) { observer.observe(item); });
+
+    window.addEventListener("scroll", function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? window.scrollY / max : 0;
+      document.querySelector(".progress").style.width = (ratio * 100) + "%";
+    }, { passive: true });
+
+  </script>
+</body>
+</html>
